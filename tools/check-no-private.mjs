@@ -1,5 +1,6 @@
 // Fails if anything private is tracked in this public repository: the Pro plugins and their tools,
-// signing keys, encrypted books, environment files, or the business plan. The Pro build lives in a
+// Zaya Cloud, the sales page and its ledgers, signing keys, encrypted books, environment and secrets
+// files, or the business plan. The Pro build lives in a
 // private repository and is laid over this one at build time; nothing of it belongs here.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -11,11 +12,19 @@ const SELF = 'tools/check-no-private.mjs';
 const PATHS = [
   [/^pro\//, 'a Pro plugin'],
   [/^lib\/js\/pro-features\//, 'the Pro entry point'],
-  [/^server\/collab\.mjs$/, 'the live-session relay'],
-  [/^tools\/(pro-license|pro-auth|narrate|preview|build-pro|vendor-piper)\b/, 'a Pro tool'],
+  [/^server\//, 'the live-session relay'],
+  [/^cloud\//, 'Zaya Cloud'],
+  [/^site\//, 'the sales page'],
+  [/^render\.yaml$/, "the relay's deploy file"],
+  [/^tools\/(pro-license|pro-auth|narrate|preview|build-pro|vendor-piper|chains|sales|package-release|deployable)[./]/, 'a Pro tool'],
+  [/^tools\/(chatterbox|release)\//, 'a Pro tool'],
+  [/^tests\/(pro-|sales|site|package)[^/]*\.spec\.mjs$/, 'a Pro test'],
   [/(^|\/)(premium-plan|strategy)\.md$/, 'the business plan'],
-  [/\.(pem|key|zenc)$/, 'a key or an encrypted book'],
+  [/\.(pem|key|zenc|p12|pfx|gpg|asc)$/, 'a key or an encrypted book'],
+  [/\.jsonl$/, 'a sales ledger'],
   [/(^|\/)\.env(\.|$)/, 'an environment file'],
+  [/(^|\/)\.dev\.vars/, 'a Worker secrets file'],
+  [/(^|\/)id_(rsa|ed25519|ecdsa)/, 'an SSH key'],
   [/(^|\/)\.zaya-pro\//, 'the licence signing key folder']
 ];
 // Built from pieces so this file does not match itself.
