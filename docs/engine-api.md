@@ -88,6 +88,7 @@ Two of those deserve a note, because they used to be nobody's decision:
 | `isReady()` | `() → boolean` | Whether pages can be turned yet. | `tests/helpers.mjs` | KEEP |
 | `source` | getter → `string \| null` | The source the book was opened with, as given. `null` once disposed. | `core/load.js` | KEEP |
 | `createdWith` | getter → `object \| null` | The options `create` was given, for a handle that `create` made; `null` for a book adopted from elsewhere. | contract tests | KEEP |
+| `failure` | `Promise<Error \| null>` | Settles once the document has either opened or failed: the error (pdf.js names a password-protected file `PasswordException`), or `null` when it opened. Never rejects. | `core/load.js` | KEEP |
 | `engine` | getter | The underlying engine object. **INTERNAL** — it exists for `core/book.js` itself and its tests; nothing else in `lib/` may read it. | — | INTERNAL |
 
 **No leaks.** After `dispose()` — and after opening a second document — the page must hold exactly

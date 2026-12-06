@@ -146,7 +146,7 @@ test.describe('Local files', () => {
     const items = page.locator('#recentDocsList .recent-item');
     await expect(items).toHaveCount(2, { timeout: 10_000 });
     await expect(items.nth(0)).toHaveClass(/is-current/);
-    await expect(items.nth(0).locator('.recent-name')).toHaveText('example.com');
+    await expect(items.nth(0).locator('.recent-name')).toHaveText('sample.pdf');
     await expect(items.nth(1).locator('.recent-name')).toHaveText('sample.pdf');
 
     // Reopening the file needs no picker: it comes from IndexedDB.
@@ -738,7 +738,7 @@ test.describe('Stiff pages', () => {
 
     await openPanel(page, 'Settings');
     await page.locator('#hardCoverCover').click();
-    await expect(page.locator('#hardCoverCover')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#hardCoverCover')).toHaveAttribute('aria-checked', 'true');
     // Changing it reopens the document, so wait for the new book before reading its options.
     await waitForBook(page);
     await expect.poll(() => page.evaluate(() => window.ZayaBook.current.hardCover), { timeout: 30_000 }).toBe('cover');

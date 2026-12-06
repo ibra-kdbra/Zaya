@@ -694,7 +694,6 @@ h3 { font-size: 12px; line-height: 1.4; }
   color: var(--text-primary) !important;
   border-color: var(--border-primary) !important;
   transform: none !important;
-  outline: none;
 }
 
 .header-btn[aria-expanded="true"] {
@@ -832,9 +831,9 @@ h3 { font-size: 12px; line-height: 1.4; }
 
 .drawer-close {
   flex: 0 0 auto;
-  width: 36px;
-  height: 36px;
-  margin-inline-end: -6px;
+  width: 40px;
+  height: 40px;
+  margin-inline-end: -8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -995,6 +994,7 @@ h3 { font-size: 12px; line-height: 1.4; }
 /* Active tab: the label stays --text-primary (the accent alone fails 4.5:1 on the light and
    nord palettes); the accent carries the state through the fill and the border. */
 .seg-btn[aria-selected="true"],
+.seg-btn[aria-checked="true"],
 .seg-btn.media-mode-active {
   background: var(--bg-accent) !important;
   border-color: var(--text-accent) !important;
@@ -1258,7 +1258,7 @@ h3 { font-size: 12px; line-height: 1.4; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 36px;
+  min-height: 40px;
   color: var(--text-secondary);
   text-decoration: none;
   font-family: var(--font-mono);
@@ -2222,9 +2222,9 @@ button:active {
 
 .panel-range {
   inline-size: 100%;
-  margin-block: 6px 10px;
+  margin-block: 0 4px;
   accent-color: var(--text-accent);
-  block-size: 28px;
+  block-size: 40px;
   cursor: pointer;
 }
 
