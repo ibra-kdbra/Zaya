@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-zaya-version="7.5.1">
+<html lang="en" data-zaya-version="7.5.2">
 
 <head>
   <meta charset="utf-8">
@@ -17,16 +17,16 @@
   <link rel="preload" href="vendor/fonts/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- All third-party assets are vendored (see docs/THIRD_PARTY_NOTICES.md); no runtime CDN dependency -->
-  <link rel="stylesheet" href="vendor/css/tailwind.css?v=7.5.1">
-  <link rel="stylesheet" href="vendor/css/fontawesome.min.css?v=7.5.1">
-  <link rel="stylesheet" href="vendor/css/toastify.min.css?v=7.5.1">
-  <link rel="stylesheet" href="lib/css/style.css?v=7.5.1">
+  <link rel="stylesheet" href="vendor/css/tailwind.css?v=7.5.2">
+  <link rel="stylesheet" href="vendor/css/fontawesome.min.css?v=7.5.2">
+  <link rel="stylesheet" href="vendor/css/toastify.min.css?v=7.5.2">
+  <link rel="stylesheet" href="lib/css/style.css?v=7.5.2">
   <!-- App shell (header, drawers, tabs): loaded last so it wins by order, not by !important -->
-  <link rel="stylesheet" href="lib/css/page/shell.css?v=7.5.1">
-  <link rel="stylesheet" href="lib/css/page/storage.css?v=7.5.1">
-  <link rel="stylesheet" href="lib/css/page/text-pane.css?v=7.5.1">
+  <link rel="stylesheet" href="lib/css/page/shell.css?v=7.5.2">
+  <link rel="stylesheet" href="lib/css/page/storage.css?v=7.5.2">
+  <link rel="stylesheet" href="lib/css/page/text-pane.css?v=7.5.2">
   <!-- Print sheet: screen-invisible, and the only thing left on the page when printing -->
-  <link rel="stylesheet" href="lib/css/page/print.css?v=7.5.1">
+  <link rel="stylesheet" href="lib/css/page/print.css?v=7.5.2">
 
   <!-- Per-deployment settings (default PDF, etc.) live in config.js -->
   <script src="config.js"></script>
@@ -48,7 +48,7 @@
               aria-expanded="false" aria-controls="navigatorDrawer">
         <i class="fas fa-list-ul"></i>
       </button>
-      <button id="toggleUnifiedPanelBtn" class="header-btn" type="button" title="Toggle the control panel" data-i18n-title="header.togglePanel"
+      <button id="toggleUnifiedPanelBtn" class="header-btn" type="button" title="Open a document · Settings" data-i18n-title="header.togglePanel"
               aria-expanded="false" aria-controls="unifiedPanel">
         <i class="fas fa-sliders-h"></i>
       </button>
@@ -84,7 +84,7 @@
           <i class="fas fa-stream" aria-hidden="true"></i><span class="switch-label" data-i18n="nav.outline">Outline</span>
         </button>
         <button class="switch-btn" id="navTabSearch" type="button" role="tab" data-nav-tab="search"
-                title="Search" data-i18n-title="nav.search" aria-selected="false" tabindex="-1" aria-controls="navPaneSearch">
+                title="Search" data-i18n-title="nav.search" aria-selected="false" tabindex="-1">
           <i class="fas fa-search" aria-hidden="true"></i><span class="switch-label" data-i18n="nav.search">Search</span>
         </button>
         <button class="switch-btn" id="navTabText" type="button" role="tab" data-nav-tab="text"
@@ -341,15 +341,15 @@
             <div class="panel-group">
               <h3 class="panel-section-title" data-i18n="settings.pages">Pages</h3>
               <p class="panel-note" data-i18n="settings.pagesNote">Stiff pages turn as one board instead of bending. The document reopens when this changes.</p>
-              <div class="segmented segmented-sm" id="hardCoverSwitch" role="group"
+              <div class="segmented segmented-sm" id="hardCoverSwitch" role="radiogroup"
                    aria-label="Stiff pages" data-i18n-aria-label="settings.stiffPages">
-                <button id="hardCoverNone" type="button" class="seg-btn" data-hard-cover="none" aria-selected="true">
+                <button id="hardCoverNone" type="button" class="seg-btn" data-hard-cover="none" role="radio" aria-checked="true">
                   <span data-i18n="settings.hardCoverNone">Soft</span>
                 </button>
-                <button id="hardCoverCover" type="button" class="seg-btn" data-hard-cover="cover" aria-selected="false">
+                <button id="hardCoverCover" type="button" class="seg-btn" data-hard-cover="cover" role="radio" aria-checked="false" tabindex="-1">
                   <span data-i18n="settings.hardCoverCover">Hard cover</span>
                 </button>
-                <button id="hardCoverAll" type="button" class="seg-btn" data-hard-cover="all" aria-selected="false">
+                <button id="hardCoverAll" type="button" class="seg-btn" data-hard-cover="all" role="radio" aria-checked="false" tabindex="-1">
                   <span data-i18n="settings.hardCoverAll">All pages</span>
                 </button>
               </div>
@@ -404,7 +404,7 @@
         <a href="changelog.html" class="panel-version-link" title="View the changelog" data-i18n-title="panel.changelogTitle">
           <i class="fas fa-code-branch" aria-hidden="true"></i>
           <span id="currentVersion" data-original=""></span>
-          <span class="panel-version-word" data-i18n="panel.changelogWord">changelog</span>
+          <span class="panel-version-word" data-i18n="panel.changelogWord">Changelog</span>
         </a>
       </footer>
       </div>
@@ -596,7 +596,7 @@
   </div>
 
   <!-- Main Application Entry Point -->
-  <script type="module" src="lib/js/app.js?v=7.5.1"></script>
+  <script type="module" src="lib/js/app.js?v=7.5.2"></script>
 
 </body>
 </html>

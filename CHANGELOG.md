@@ -5,6 +5,31 @@ All notable changes to Zaya are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [7.5.2] - 2026-12-06
+
+Fixes from an accessibility and usability review. Nothing was redesigned.
+
+### Fixed
+- **Keyboard focus can be seen on the bottom bar and the header buttons.** Both had switched off
+  the focus ring; they now show the same ring as every other control.
+- **The stiff-page options are a radio group.** Screen readers announce them as one choice of
+  three, and the arrow keys move between them, as in the language switch.
+- **The Search tab no longer points at a pane that does not exist yet.** It is linked to its pane
+  once the pane has been built.
+- **Icon buttons follow the language.** After switching to Arabic, the spoken names of the bar and
+  header buttons are in Arabic too, and the default theme is called "الافتراضية".
+- **Larger touch targets.** The close buttons of the drawers, the page-number box, the changelog
+  link and the tilt slider are at least 40 pixels tall on a phone, and the link reads "Changelog".
+- **Toasts sit above the bottom bar** at every screen width, not only on phones.
+- **A password-protected PDF says so.** The message explains that this reader cannot open it and
+  suggests saving an unprotected copy, in English and Arabic. The "could not be opened" message
+  now speaks of the file or of the link, whichever it was.
+- **No endless spinner when the network is down.** The default document is tried at most once;
+  if it fails too, or the device is offline, the error card appears with its two actions.
+- **A book opened from a link is named after its file** ("report.pdf"), not after the website,
+  in the header, the loading screen, Recent documents and Notes.
+- **The panel button explains itself.** Its tooltip and name read "Open a document · Settings".
+
 ## [7.5.1] - 2026-09-22
 
 ### Fixed

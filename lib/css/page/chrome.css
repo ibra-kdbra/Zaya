@@ -36,7 +36,6 @@ body {
   color: var(--text-primary);
   box-shadow: none;
   transform: none;
-  outline: none;
 }
 .custom-ui-btn.active {
   background: var(--bg-accent);
@@ -157,7 +156,7 @@ button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
   .bar-sep { display: none; }
   .custom-ui-btn { width: 42px; height: 42px; }
   .page-indicator { height: 42px; gap: 4px; padding-inline: 3px 8px; font-size: 13px; }
-  .page-input-custom { min-width: 40px !important; height: 34px !important; font-size: 13px !important; }
+  .page-input-custom { min-width: 40px !important; height: 40px !important; font-size: 13px !important; }
   #customFullscreenBtn { display: none; }
 }
 
@@ -177,9 +176,8 @@ button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   transition: opacity 200ms ease, transform 200ms ease;
 }
-@media (max-width: 768px) {
-  .toastify.toastify-bottom { bottom: calc(var(--shell-bar-h, 64px) + 12px + env(safe-area-inset-bottom)); }
-}
+/* Toastify writes bottom:15px inline, so only !important lets the toast clear the bar at any width */
+.toastify.toastify-bottom { bottom: calc(var(--shell-bar-h, 64px) + 12px + env(safe-area-inset-bottom)) !important; }
 
 /* Empty states read at full contrast */
 #quoteList:empty::before, #modalQuoteList:empty::before, .no-quotes, .no-quotes-modal p { color: var(--text-secondary); opacity: 1; }
